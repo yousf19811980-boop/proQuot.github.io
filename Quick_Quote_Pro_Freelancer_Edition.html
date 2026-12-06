@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a35">
+<title>Quick Quote Pro — Freelancer Edition</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#17233d;--muted:#697792;--line:#e2e8f2;--brand:#425ee8;--brand2:#263fc0;--good:#16865b;--soft:#eef1ff;--shadow:0 12px 35px rgba(27,44,91,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1120px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#526df5,#263fc0);display:grid;place-items:center;color:white;font-weight:900;font-size:20px;box-shadow:0 7px 18px #425ee844}
+h1{font-size:20px;margin:0;letter-spacing:-.5px}.tag{font-size:12px;color:var(--muted);margin:2px 0 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:700}.btn.primary{background:var(--brand);border-color:var(--brand);color:white}.btn.primary:hover{background:var(--brand2)}.btn.soft{background:var(--soft);border-color:#dfe4ff;color:var(--brand)}.btn.danger{color:#b53b48}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:18px;align-items:start}
+.panel,.preview{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.panel{padding:20px}.panel h2{font-size:16px;margin:0 0 15px}.section{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}.section:last-child{border:0;margin:0;padding:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.field:last-child{margin-bottom:0}label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#fbfcff;padding:10px 11px;color:var(--ink);min-height:42px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px #425ee817}textarea{resize:vertical}
+.items-head,.item{display:grid;grid-template-columns:minmax(0,1fr) 74px 105px 38px;gap:7px;align-items:center}.items-head{font-size:11px;color:var(--muted);font-weight:700;margin:8px 0}.item{margin-bottom:8px}.item input{min-width:0;padding:9px}.remove{height:40px;border:1px solid var(--line);background:white;border-radius:9px;color:#bd4552;font-size:19px}
+.inline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.muted{color:var(--muted);font-size:12px}.preview-wrap{position:sticky;top:14px}.preview-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}.preview-top h2{font-size:16px;margin:0}.paper{background:white;color:#1b2742;border:1px solid var(--line);border-radius:15px;padding:24px;box-shadow:var(--shadow)}
+.paper-head{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #263452;padding-bottom:17px}.paper-brand{font-size:20px;font-weight:900;overflow-wrap:anywhere}.quote-label{font-size:13px;color:#5267db;font-weight:900;text-transform:uppercase;letter-spacing:1px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:17px 0}.meta small{display:block;color:#8290a8;font-size:10px;text-transform:uppercase;font-weight:800}.meta strong{font-size:13px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 16px}th{text-align:left;color:#8290a8;font-size:10px;text-transform:uppercase;padding:9px 5px;border-bottom:1px solid #e7ebf2}td{padding:11px 5px;border-bottom:1px solid #edf0f5}th:last-child,td:last-child{text-align:right}.totals{margin-left:auto;max-width:230px}.total-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:12px;color:#64718a}.total-row.grand{border-top:2px solid #263452;margin-top:6px;padding-top:11px;color:#17233d;font-size:17px;font-weight:900}
+.notes{white-space:pre-wrap;border-top:1px solid #edf0f5;margin-top:17px;padding-top:12px;font-size:11px;color:#64718a}.paper-foot{margin-top:24px;text-align:center;color:#9aa5b8;font-size:10px}
+.history{margin-top:18px}.history-list{display:grid;gap:8px}.history-entry{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px}.history-entry strong{font-size:12px}.history-entry small{display:block;color:var(--muted);font-size:11px}
+.notice{margin-top:16px;padding:12px 14px;background:#fff8e8;border:1px solid #f1dfb8;color:#75551a;border-radius:11px;font-size:12px}
+.empty{color:#9aa5b8;text-align:center;padding:15px}
+@media(max-width:800px){.app{padding:14px}.layout{grid-template-columns:1fr}.preview-wrap{position:static}.panel{padding:15px}}
+@media(max-width:430px){header{align-items:flex-start}.actions .btn{padding:8px 10px;font-size:12px}.grid2{grid-template-columns:1fr}.items-head,.item{grid-template-columns:minmax(0,1fr) 55px 82px 34px;gap:5px}.item input{font-size:12px;padding:8px 6px}.paper{padding:17px}.paper-brand{font-size:17px}}
+@media print{body{background:white}.app{max-width:none;padding:0}.no-print,header,.panel,.preview-top,.history,.notice{display:none!important}.layout{display:block}.preview-wrap{position:static}.preview{border:0;box-shadow:none}.paper{border:0;box-shadow:none;padding:8mm}.paper-foot{margin-top:35px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="no-print">
+ <div class="brand"><div class="logo">Q</div><div><h1>Quick Quote Pro</h1><p class="tag">Professional quotes for independent freelancers</p></div></div>
+ <div class="actions"><button class="btn" id="languageBtn">العربية</button><button class="btn soft" id="newBtn">＋ New quote</button></div>
+</header>
+<div class="layout">
+ <section class="panel no-print">
+  <div class="section">
+   <h2 id="detailsTitle">Your business & client</h2>
+   <div class="grid2">
+    <div class="field"><label id="businessLabel">Your name / business</label><input id="business" placeholder="e.g. Alex Design Studio"></div>
+    <div class="field"><label id="clientLabel">Client name</label><input id="client" placeholder="e.g. Jordan Lee"></div>
+    <div class="field"><label id="emailLabel">Client email (optional)</label><input id="email" type="email" placeholder="client@example.com"></div>
+    <div class="field"><label id="projectLabel">Project title</label><input id="project" placeholder="e.g. Brand identity package"></div>
+    <div class="field"><label id="quoteNoLabel">Quote number</label><input id="quoteNo"></div>
+    <div class="field"><label id="validLabel">Valid until</label><input id="validUntil" type="date"></div>
+   </div>
+  </div>
+  <div class="section">
+   <h2 id="servicesTitle">Services & pricing</h2>
+   <div class="items-head"><span id="descriptionHead">Description</span><span id="qtyHead">Qty</span><span id="priceHead">Rate</span><span></span></div>
+   <div id="items"></div>
+   <button class="btn soft" id="addItem">＋ Add service</button>
+   <div class="grid2" style="margin-top:15px">
+    <div class="field"><label id="discountLabel">Discount (%)</label><input id="discount" type="number" min="0" max="100" step=".1" value="0"></div>
+    <div class="field"><label id="taxLabel">Tax (%)</label><input id="tax" type="number" min="0" step=".1" value="0"></div>
+    <div class="field"><label id="currencyLabel">Currency</label><select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>EGP</option><option>SAR</option><option>AED</option><option>CAD</option><option>AUD</option></select></div>
+    <div class="field"><label id="paymentLabel">Payment terms</label><input id="paymentTerms" placeholder="50% upfront, 50% on completion"></div>
+   </div>
+  </div>
+  <div class="section">
+   <h2 id="notesTitle">Notes & terms</h2>
+   <textarea id="notes" rows="3" placeholder="Add project scope, delivery time, revisions, or other terms..."></textarea>
+  </div>
+  <div class="inline">
+   <button class="btn primary" id="saveBtn">Save quote</button>
+   <button class="btn" id="pdfBtn">Print / Save PDF</button>
+   <button class="btn" id="whatsBtn">Share WhatsApp</button>
+   <button class="btn" id="copyBtn">Copy summary</button>
+  </div>
+  <p class="muted" id="localNote">Demo version: quotes are stored in this browser on this device only.</p>
+  <div class="notice">This is the first freelancer-focused prototype. Online accounts, cloud sync, team access and recurring payments are not connected yet.</div>
+ </section>
+ <section class="preview-wrap">
+  <div class="preview-top no-print"><h2 id="previewTitle">Live preview</h2><span class="muted">Updates as you type</span></div>
+  <div class="preview"><div class="paper" id="paper"></div></div>
+  <div class="panel history no-print">
+   <h2 id="historyTitle">Saved quotes on this device</h2><div class="history-list" id="historyList"><div class="empty">No saved quotes yet.</div></div>
+  </div>
+ </section>
+</div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const today=new Date();
+const dateInput=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const state={lang:'en',items:[{desc:'',qty:1,rate:''}]};
+const translations={
+ en:{details:'Your business & client',business:'Your name / business',client:'Client name',email:'Client email (optional)',project:'Project title',quoteNo:'Quote number',valid:'Valid until',services:'Services & pricing',desc:'Description',qty:'Qty',rate:'Rate',add:'＋ Add service',discount:'Discount (%)',tax:'Tax (%)',currency:'Currency',payment:'Payment terms',notes:'Notes & terms',save:'Save quote',pdf:'Print / Save PDF',whats:'Share WhatsApp',copy:'Copy summary',preview:'Live preview',history:'Saved quotes on this device',local:'Demo version: quotes are stored in this browser on this device only.',quote:'QUOTE',to:'Prepared for',date:'Issue date',valid2:'Valid until',project2:'Project',subtotal:'Subtotal',discount2:'Discount',tax2:'Tax',total:'Total due',terms:'Payment terms',empty:'Add services to build your quote.',footer:'Thank you for considering my services.',noHistory:'No saved quotes yet.',saved:'Quote saved on this device.',copied:'Summary copied.',remove:'Remove service',new:'New quote'},
+ ar:{details:'بياناتك وبيانات العميل',business:'اسمك / اسم نشاطك',client:'اسم العميل',email:'بريد العميل (اختياري)',project:'اسم المشروع',quoteNo:'رقم عرض السعر',valid:'صالح حتى',services:'الخدمات والأسعار',desc:'وصف الخدمة',qty:'الكمية',rate:'السعر',add:'＋ إضافة خدمة',discount:'الخصم (%)',tax:'الضريبة (%)',currency:'العملة',payment:'شروط الدفع',notes:'ملاحظات وشروط',save:'حفظ العرض',pdf:'طباعة / حفظ PDF',whats:'مشاركة واتساب',copy:'نسخ الملخص',preview:'معاينة مباشرة',history:'العروض المحفوظة على الجهاز',local:'نسخة تجريبية: العروض محفوظة في المتصفح على هذا الجهاز فقط.',quote:'عرض سعر',to:'مقدم إلى',date:'تاريخ الإصدار',valid2:'صالح حتى',project2:'المشروع',subtotal:'الإجمالي الفرعي',discount2:'الخصم',tax2:'الضريبة',total:'الإجمالي المستحق',terms:'شروط الدفع',empty:'أضف الخدمات لإنشاء عرض السعر.',footer:'شكرًا لاهتمامك بخدماتي.',noHistory:'لا توجد عروض محفوظة بعد.',saved:'تم حفظ العرض على هذا الجهاز.',copied:'تم نسخ الملخص.',remove:'حذف الخدمة',new:'عرض جديد'}
+};
+const keys={detailsTitle:'details',businessLabel:'business',clientLabel:'client',emailLabel:'email',projectLabel:'project',quoteNoLabel:'quoteNo',validLabel:'valid',servicesTitle:'services',descriptionHead:'desc',qtyHead:'qty',priceHead:'rate',addItem:'add',discountLabel:'discount',taxLabel:'tax',currencyLabel:'currency',paymentLabel:'payment',notesTitle:'notes',saveBtn:'save',pdfBtn:'pdf',whatsBtn:'whats',copyBtn:'copy',previewTitle:'preview',historyTitle:'history',localNote:'local',newBtn:'new'};
+function tr(k){return translations[state.lang][k]}
+function val(id){return $(id).value}
+function n(v){const x=Number(v);return Number.isFinite(x)&&x>0?x:0}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(v){try{return new Intl.NumberFormat(state.lang==='ar'?'ar-EG':'en-US',{style:'currency',currency:val('currency')||'USD'}).format(v)}catch{return v.toFixed(2)+' '+val('currency')}}
+function getData(){return {business:val('business'),client:val('client'),email:val('email'),project:val('project'),quoteNo:val('quoteNo'),validUntil:val('validUntil'),discount:val('discount'),tax:val('tax'),currency:val('currency'),paymentTerms:val('paymentTerms'),notes:val('notes'),items:state.items}}
+function totals(){const sub=state.items.reduce((s,i)=>s+n(i.qty)*n(i.rate),0),discount=sub*Math.min(n(val('discount')),100)/100,base=sub-discount,tax=base*n(val('tax'))/100;return{sub,discount,tax,total:base+tax}}
+function renderItems(){const root=$('items');root.innerHTML='';state.items.forEach((it,i)=>{const row=document.createElement('div');row.className='item';row.innerHTML=`<input aria-label="${tr('desc')}" placeholder="${tr('desc')}" value="${esc(it.desc)}"><input aria-label="${tr('qty')}" type="number" min="0" step="any" value="${esc(it.qty)}"><input aria-label="${tr('rate')}" type="number" min="0" step="any" placeholder="0.00" value="${esc(it.rate)}"><button class="remove" type="button" aria-label="${tr('remove')}">×</button>`;const inputs=row.querySelectorAll('input');inputs[0].oninput=e=>{it.desc=e.target.value;renderPreview()};inputs[1].oninput=e=>{it.qty=e.target.value;renderPreview()};inputs[2].oninput=e=>{it.rate=e.target.value;renderPreview()};row.querySelector('button').onclick=()=>{state.items.splice(i,1);if(!state.items.length)state.items.push({desc:'',qty:1,rate:''});renderItems();renderPreview()};root.appendChild(row)})}
+function renderPreview(){const d=getData(),t=totals(),ar=state.lang==='ar';const rows=state.items.filter(i=>i.desc.trim()||n(i.rate)>0).map(i=>`<tr><td>${esc(i.desc||'—')}</td><td>${n(i.qty)}</td><td>${money(n(i.rate))}</td><td>${money(n(i.qty)*n(i.rate))}</td></tr>`).join('');$('paper').innerHTML=`<div class="paper-head"><div><div class="paper-brand">${esc(d.business||'Your Business')}</div><div style="font-size:11px;color:#8190a8;margin-top:4px">${esc(d.email||'')}</div></div><div style="text-align:right"><div class="quote-label">${tr('quote')}</div><strong>${esc(d.quoteNo||'QQ-001')}</strong></div></div><div class="meta"><div><small>${tr('to')}</small><strong>${esc(d.client||'—')}</strong></div><div><small>${tr('date')}</small><strong>${new Date().toLocaleDateString(ar?'ar-EG':'en-GB')}</strong></div><div><small>${tr('project2')}</small><strong>${esc(d.project||'—')}</strong></div><div><small>${tr('valid2')}</small><strong>${esc(d.validUntil||'—')}</strong></div></div><table><thead><tr><th>${tr('desc')}</th><th>${tr('qty')}</th><th>${tr('rate')}</th><th>${tr('total')}</th></tr></thead><tbody>${rows||`<tr><td colspan="4" class="empty">${tr('empty')}</td></tr>`}</tbody></table><div class="totals"><div class="total-row"><span>${tr('subtotal')}</span><strong>${money(t.sub)}</strong></div>${t.discount?`<div class="total-row"><span>${tr('discount2')}</span><strong>−${money(t.discount)}</strong></div>`:''}${t.tax?`<div class="total-row"><span>${tr('tax2')}</span><strong>${money(t.tax)}</strong></div>`:''}<div class="total-row grand"><span>${tr('total')}</span><strong>${money(t.total)}</strong></div></div>${d.paymentTerms?`<div class="notes"><b>${tr('terms')}:</b> ${esc(d.paymentTerms)}</div>`:''}${d.notes?`<div class="notes">${esc(d.notes)}</div>`:''}<div class="paper-foot">${tr('footer')}</div>`}
+function applyLanguage(){const ar=state.lang==='ar';document.documentElement.lang=state.lang;document.documentElement.dir=ar?'rtl':'ltr';Object.entries(keys).forEach(([id,k])=>$(id).textContent=tr(k));$('languageBtn').textContent=ar?'English':'العربية';$('addItem').textContent=tr('add');renderItems();renderPreview();renderHistory()}
+function quoteSummary(){const d=getData(),t=totals();return [`${tr('quote')}: ${d.business||''}`,`${tr('to')}: ${d.client||''}`,`${tr('project2')}: ${d.project||''}`,...state.items.map(i=>`${i.desc} — ${i.qty} × ${money(n(i.rate))}`),`${tr('subtotal')}: ${money(t.sub)}`,`${tr('total')}: ${money(t.total)}`,d.notes||''].filter(Boolean).join('\n')}
+function renderHistory(){let list=[];try{list=JSON.parse(localStorage.getItem('qqpro_history')||'[]')}catch{};const root=$('historyList');root.innerHTML='';if(!list.length){root.innerHTML=`<div class="empty">${tr('noHistory')}</div>`;return}list.slice().reverse().forEach((q,idx)=>{const e=document.createElement('div');e.className='history-entry';const info=document.createElement('div');info.innerHTML=`<strong>${esc(q.project||q.quoteNo||'Untitled quote')}</strong><small>${esc(q.client||'No client')} · ${esc(q.currency)} · ${new Date(q.savedAt).toLocaleDateString()}</small>`;const b=document.createElement('button');b.className='btn';b.textContent=state.lang==='ar'?'فتح':'Open';b.onclick=()=>loadQuote(q);e.append(info,b);root.appendChild(e)})}
+function loadQuote(d){['business','client','email','project','quoteNo','validUntil','discount','tax','currency','paymentTerms','notes'].forEach(k=>{if(d[k]!==undefined)$(k).value=d[k]});state.items=d.items||[{desc:'',qty:1,rate:''}];renderItems();renderPreview();window.scrollTo({top:0,behavior:'smooth'})}
+function saveQuote(){const d=getData();d.savedAt=new Date().toISOString();let list=[];try{list=JSON.parse(localStorage.getItem('qqpro_history')||'[]')}catch{};list.push(d);localStorage.setItem('qqpro_history',JSON.stringify(list.slice(-50)));renderHistory();alert(tr('saved'))}
+function newQuote(){['client','email','project','validUntil','discount','tax','paymentTerms','notes'].forEach(k=>$(k).value='');$('quoteNo').value='QQ-'+String(Date.now()).slice(-6);state.items=[{desc:'',qty:1,rate:''}];renderItems();renderPreview()}
+$('quoteNo').value='QQ-'+String(Date.now()).slice(-6);$('validUntil').value=dateInput(Date.now()+14*86400000);
+$('addItem').onclick=()=>{state.items.push({desc:'',qty:1,rate:''});renderItems();renderPreview()};
+['business','client','email','project','quoteNo','validUntil','discount','tax','currency','paymentTerms','notes'].forEach(id=>$(id).addEventListener('input',renderPreview));
+$('saveBtn').onclick=saveQuote;$('pdfBtn').onclick=()=>window.print();$('whatsBtn').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(quoteSummary()),'_blank','noopener');$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(quoteSummary());alert(tr('copied'))}catch{alert('Copy is not available in this browser.')}};$('newBtn').onclick=newQuote;$('languageBtn').onclick=()=>{state.lang=state.lang==='en'?'ar':'en';applyLanguage()};
+renderItems();renderPreview();renderHistory();
+})();
+</script>
+</body></html>
